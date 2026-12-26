@@ -4,9 +4,13 @@ A RESTful Booking Platform built with **NestJS**, **TypeScript**, **Prisma ORM**
 
 The application allows authenticated users to manage services while allowing customers to create bookings without authentication.
 
+[Features](#features) · [Tech Stack](#tech-stack) · [Installation](#installation) · [Database](#database) · [Run](#run) · [API](#auth-api) · [Business Rules](#business-rules)
+
 ---
 
-# 🚀 Features
+<a id="features"></a>
+
+## 🚀 Features
 
 - JWT Authentication
 - User Registration
@@ -18,51 +22,42 @@ The application allows authenticated users to manage services while allowing cus
 - Request Validation
 - Secure Password Hashing with bcrypt
 
----
+<a id="tech-stack"></a>
 
-# 🛠 Tech Stack
+## 🛠 Tech Stack
 
-- NestJS
-- TypeScript
-- PostgreSQL
-- Prisma ORM
-- JWT Authentication
-- Passport.js
-- bcrypt
-- class-validator
-- class-transformer
+| Area | Technologies |
+|---|---|
+| **Framework and Language** | ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) |
+| **Database** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Prisma ORM](https://img.shields.io/badge/Prisma%20ORM-2D3748?style=flat-square&logo=prisma&logoColor=white) |
+| **Authentication** | ![JWT Authentication](https://img.shields.io/badge/JWT%20Authentication-000000?style=flat-square&logo=jsonwebtokens&logoColor=white) ![Passport.js](https://img.shields.io/badge/Passport.js-34E27A?style=flat-square&logo=passport&logoColor=black) ![bcrypt](https://img.shields.io/badge/bcrypt-525252?style=flat-square) |
+| **Validation** | ![class-validator](https://img.shields.io/badge/class--validator-6E40C9?style=flat-square) ![class-transformer](https://img.shields.io/badge/class--transformer-6E40C9?style=flat-square) |
 
----
+<a id="project-structure"></a>
 
-# 📁 Project Structure
+## 📁 Project Structure
 
-```
+```text
 src
-│
 ├── auth
-│
 ├── users
-│
 ├── services
-│
 ├── bookings
-│
 ├── prisma
-│
 ├── common
-│
 ├── app.module.ts
 └── main.ts
 
 prisma
-│
 ├── schema.prisma
 └── migrations
 ```
 
 ---
 
-# ⚙️ Installation
+<a id="installation"></a>
+
+## ⚙️ Installation
 
 Clone the repository
 
@@ -82,9 +77,7 @@ Install dependencies
 npm install
 ```
 
----
-
-# ⚙️ Environment Variables
+## ⚙️ Environment Variables
 
 Create a `.env` file.
 
@@ -98,9 +91,9 @@ JWT_EXPIRES_IN="7d"
 PORT=3000
 ```
 
----
+<a id="database"></a>
 
-# 🗄️ Database
+## 🗄️ Database
 
 Generate Prisma Client
 
@@ -120,9 +113,9 @@ Open Prisma Studio
 npx prisma studio
 ```
 
----
+<a id="run"></a>
 
-# ▶️ Run Application
+## ▶️ Run Application
 
 Development
 
@@ -139,17 +132,16 @@ npm run start:prod
 
 ---
 
-# 🔐 Authentication APIs
+<a id="auth-api"></a>
 
-## Register User
+## 🔐 Authentication APIs
 
-**POST**
+| Action | Method | Endpoint | Access |
+|---|---|---|---|
+| Register User | **POST** | `/api/auth/register` | Public API |
+| Login | **POST** | `/api/auth/login` | Public API |
 
-```
-/api/auth/register
-```
-
-Body
+#### Register User: Body
 
 ```json
 {
@@ -159,17 +151,7 @@ Body
 }
 ```
 
----
-
-## Login
-
-**POST**
-
-```
-/api/auth/login
-```
-
-Body
+#### Login: Body
 
 ```json
 {
@@ -178,7 +160,7 @@ Body
 }
 ```
 
-Returns
+#### Login: Returns
 
 ```json
 {
@@ -186,39 +168,27 @@ Returns
 }
 ```
 
----
+## 👤 User API
 
-# 👤 User API
+| Action | Method | Endpoint | Access |
+|---|---|---|---|
+| Get Profile | **GET** | `/api/users/profile` | Authentication Required |
 
-## Get Profile
-
-**GET**
-
-```
-/api/users/profile
-```
-
-Authentication Required
-
-```
+```text
 Authorization: Bearer <JWT_TOKEN>
 ```
 
----
+## 🛠 Service APIs
 
-# 🛠 Service APIs
+| Action | Method | Endpoint | Access |
+|---|---|---|---|
+| Create Service | **POST** | `/api/services` | Authentication Required |
+| Get All Services | **GET** | `/api/services` | Public API |
+| Get Service By ID | **GET** | `/api/services/:id` | Public API |
+| Update Service | **PATCH** | `/api/services/:id` | Authentication Required |
+| Delete Service | **DELETE** | `/api/services/:id` | Authentication Required |
 
-## Create Service
-
-**POST**
-
-```
-/api/services
-```
-
-Authentication Required
-
-Body
+#### Create Service: Body
 
 ```json
 {
@@ -230,69 +200,17 @@ Body
 }
 ```
 
----
+## 📅 Booking APIs
 
-## Get All Services
+| Action | Method | Endpoint | Access |
+|---|---|---|---|
+| Create Booking | **POST** | `/api/bookings` | Public API |
+| Get All Bookings | **GET** | `/api/bookings` | Authentication Required |
+| Get Booking By ID | **GET** | `/api/bookings/:id` | Authentication Required |
+| Update Booking Status | **PATCH** | `/api/bookings/:id/status` | Authentication Required |
+| Cancel Booking | **DELETE** | `/api/bookings/:id` | Authentication Required |
 
-**GET**
-
-```
-/api/services
-```
-
-Public API
-
----
-
-## Get Service By ID
-
-**GET**
-
-```
-/api/services/:id
-```
-
-Public API
-
----
-
-## Update Service
-
-**PATCH**
-
-```
-/api/services/:id
-```
-
-Authentication Required
-
----
-
-## Delete Service
-
-**DELETE**
-
-```
-/api/services/:id
-```
-
-Authentication Required
-
----
-
-# 📅 Booking APIs
-
-## Create Booking
-
-**POST**
-
-```
-/api/bookings
-```
-
-Public API
-
-Body
+#### Create Booking: Body
 
 ```json
 {
@@ -306,43 +224,7 @@ Body
 }
 ```
 
----
-
-## Get All Bookings
-
-**GET**
-
-```
-/api/bookings
-```
-
-Authentication Required
-
----
-
-## Get Booking By ID
-
-**GET**
-
-```
-/api/bookings/:id
-```
-
-Authentication Required
-
----
-
-## Update Booking Status
-
-**PATCH**
-
-```
-/api/bookings/:id/status
-```
-
-Authentication Required
-
-Body
+#### Update Booking Status: Body
 
 ```json
 {
@@ -350,28 +232,13 @@ Body
 }
 ```
 
-Available Status
-
-- PENDING
-- CONFIRMED
-- CANCELLED
-- COMPLETED
+**Available Status:** `PENDING` · `CONFIRMED` · `CANCELLED` · `COMPLETED`
 
 ---
 
-## Cancel Booking
+<a id="business-rules"></a>
 
-**DELETE**
-
-```
-/api/bookings/:id
-```
-
-Authentication Required
-
----
-
-# 📋 Business Rules
+## 📋 Business Rules
 
 - Customers can create bookings without authentication.
 - Only authenticated users can manage services.
@@ -381,47 +248,26 @@ Authentication Required
 - Passwords are securely hashed using bcrypt.
 - JWT is required for all protected endpoints.
 
----
+## 📦 Prisma Commands
 
-# 📦 Prisma Commands
+| Task | Command |
+|---|---|
+| Generate Client | `npx prisma generate` |
+| Create Migration | `npx prisma migrate dev --name init` |
+| Reset Database | `npx prisma migrate reset` |
+| Open Prisma Studio | `npx prisma studio` |
 
-Generate Client
-
-```bash
-npx prisma generate
-```
-
-Create Migration
-
-```bash
-npx prisma migrate dev --name init
-```
-
-Reset Database
-
-```bash
-npx prisma migrate reset
-```
-
-Open Prisma Studio
-
-```bash
-npx prisma studio
-```
-
----
-
-# 🔒 Authentication
+## 🔒 Authentication
 
 Protected endpoints require:
 
-```
+```text
 Authorization: Bearer <JWT_TOKEN>
 ```
 
 ---
 
-# 👨‍💻 Author
+## 👨‍💻 Author
 
 Developed using:
 
@@ -430,8 +276,3 @@ Developed using:
 - PostgreSQL
 - TypeScript
 - JWT Authentication
-
-```
-
-This README is suitable for a GitHub project submission and clearly documents the setup, APIs, and business rules for your assignment.
-```
